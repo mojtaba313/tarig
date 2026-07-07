@@ -149,7 +149,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ) : null}
 
         {/* Button text */}
-        {children && <span className="relative z-10">{children}</span>}
+        {children}
       </button>
     );
   },

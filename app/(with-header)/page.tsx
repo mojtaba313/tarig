@@ -1,7 +1,7 @@
 "use client";
 
-import { BorderLight } from "../components/glass";
-import { PageBackground, Header, Footer } from "../components/layout";
+import { BorderLight } from "../../components/glass";
+import { Footer } from "../../components/layout";
 import {
   NextCeremony,
   HeroSection,
@@ -9,19 +9,15 @@ import {
   NewsSidebar,
   QuickCards,
   UpcomingEvents,
-} from "./_components";
+} from "../_components";
 
 function Home() {
   return (
     <>
-      <PageBackground />
-
       <div
         className="min-h-screen antialiased relative transition-colors duration-300"
         dir="rtl"
       >
-        <Header />
-
         <main className="space-y-8 lg:space-y-12 pb-6 lg:pb-10">
           {/* Hero Section — full width, compact */}
           <section className="relative overflow-hidden">

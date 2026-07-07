@@ -2,6 +2,7 @@
 
 import { MapPin, ChevronLeft } from "lucide-react";
 import { Glass, CornerLight, BorderLight } from "../../components/glass";
+import { Button } from "@/components/ui";
 
 const NextCeremony = () => {
   return (
@@ -74,10 +75,10 @@ const NextCeremony = () => {
         ))}
       </div>
 
-      <button className="w-full text-xs font-black py-3 rounded-2xl transition-all hover:opacity-80 flex items-center justify-center gap-1 group glass text-(--accent)">
+      <Button variant="glass" size="md" className="w-full! text-(--accent)">
         <span>مشاهده جزئیات مراسم</span>
         <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-      </button>
+      </Button>
     </Glass>
   );
 };

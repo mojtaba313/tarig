@@ -3,6 +3,7 @@
 import { Calendar, Info } from "lucide-react";
 import { DirectLight } from "@/components/glass";
 import { ContainerTextFlip } from "@/components/ui/container-text-flip";
+import { Button } from "@/components/ui";
 
 const HeroSection = () => {
   return (
@@ -34,22 +35,20 @@ const HeroSection = () => {
             />
           </div>
           <div className="pt-3 flex items-center gap-3">
-            <button
-              className="flex items-center gap-2 px-6 py-3 rounded-2xl text-xs font-black transition-all hover:opacity-85"
-              style={{
-                background:
-                  "linear-gradient(135deg, rgba(45,212,191,0.85), rgba(20,184,166,0.85))",
-                color: "white",
-                boxShadow: "0 4px 16px rgba(45,212,191,0.2)",
-              }}
+            <Button
+              variant="primary"
+              size="lg"
+              icon={<Calendar className="w-4 h-4" />}
             >
-              <Calendar className="w-4 h-4" />
               مشاهده برنامه‌ها
-            </button>
-            <button className="flex items-center gap-2 px-6 py-3 rounded-2xl text-xs font-bold glass transition-all text-(--text-secondary)">
-              <Info className="w-4 h-4 text-(--accent)" />
+            </Button>
+            <Button
+              variant="glass"
+              size="lg"
+              icon={<Info className="w-4 h-4" />}
+            >
               درباره حسینیه
-            </button>
+            </Button>
           </div>
         </div>
       </div>

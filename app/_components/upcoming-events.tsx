@@ -1,4 +1,5 @@
 import { ChevronRight, ChevronLeft, Heart, Clock } from "lucide-react";
+import { Button } from "@/components/ui";
 
 const events = [
   {
@@ -40,12 +41,8 @@ const UpcomingEvents = () => {
           برنامه‌های پیش رو
         </h3>
         <div className="flex gap-2" dir="ltr">
-          <button className="w-8 h-8 rounded-full flex items-center justify-center glass transition-all text-(--text-secondary)">
-            <ChevronRight className="w-4 h-4" />
-          </button>
-          <button className="w-8 h-8 rounded-full flex items-center justify-center glass transition-all text-(--text-secondary)">
-            <ChevronLeft className="w-4 h-4" />
-          </button>
+          <Button variant="glass" size="sm" icon={<ChevronRight className="w-4 h-4" />} className="w-8! h-8! p-0! rounded-full!" aria-label="قبلی" />
+          <Button variant="glass" size="sm" icon={<ChevronLeft className="w-4 h-4" />} className="w-8! h-8! p-0! rounded-full!" aria-label="بعدی" />
         </div>
       </div>
 

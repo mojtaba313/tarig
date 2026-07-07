@@ -16,6 +16,12 @@
   100% { transform: translateX(100%) skewX(-15deg); }
 }
 
+@keyframes page-shine {
+  0% { transform: translateX(-100%) skewX(-15deg); opacity: 0; }
+  10% { opacity: 0.8; }
+  100% { transform: translateX(200%) skewX(-15deg); opacity: 0; }
+}
+
 html {
   @apply [direction:rtl];
   scroll-behavior: smooth;
@@ -30,6 +36,7 @@ html.dark {
   --text-secondary: #94a3b8;
   --accent: #2dd4bf;
   --page-bg: #020b14;
+  --shine-color: rgba(255, 255, 255, 0.25);
 }
 
 html.light {
@@ -41,6 +48,7 @@ html.light {
   --text-secondary: #64748b;
   --accent: #14b8a6;
   --page-bg: #e2e8f0;
+  --shine-color: rgba(0, 0, 0, 0.12);
 }
 
 .glass {

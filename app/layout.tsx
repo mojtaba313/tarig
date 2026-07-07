@@ -2,6 +2,8 @@ import localFont from "next/font/local";
 import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "./_components/providers";
+import { PageTransition } from "@/components/ui/page-transition";
+import { PageBackground, Header } from "@/components/layout";
 
 export const metadata: Metadata = {
   title: "طریق | حسینیه عاشقان ائمه اطهار",
@@ -51,7 +53,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
+        <Providers>
+          <PageBackground />
+          {children}
+        </Providers>
       </body>
     </html>
   );
