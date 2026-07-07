@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { signIn } from "next-auth/react";
+import { signIn, getSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
@@ -36,7 +36,13 @@ export default function LoginPage() {
       return;
     }
 
-    router.push("/panel");
+    const session = await getSession();
+    const role = (session?.user as { role?: string })?.role;
+    if (role === "SUPER_ADMIN" || role === "CONTENT_ADMIN" || role === "FINANCIAL_ADMIN") {
+      router.push("/admin");
+    } else {
+      router.push("/panel");
+    }
     router.refresh();
   };
 

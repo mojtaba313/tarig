@@ -14,6 +14,7 @@ import {
   Settings,
   PanelRightClose,
   LogOut,
+  Home,
 } from "lucide-react";
 import { signOut, useSession } from "next-auth/react";
 import { Button } from "@/components/ui";
@@ -95,7 +96,17 @@ export function AdminSidebar({ collapsed, onToggle }: { collapsed: boolean; onTo
         })}
       </nav>
 
-      <div className="p-2 border-t border-(--glass-border)">
+      <div className="p-2 space-y-1 border-t border-(--glass-border)">
+        <Link
+          href="/"
+          className={cn(
+            "flex items-center gap-3 px-3 py-2.5 rounded-2xl text-sm font-bold transition-all duration-200 text-(--text-secondary) hover:text-(--text-primary) hover:bg-white/5",
+            collapsed && "justify-center px-2",
+          )}
+        >
+          <Home className="w-4 h-4 shrink-0" />
+          {!collapsed && <span className="truncate">بازگشت به سایت</span>}
+        </Link>
         {!collapsed && (
           <div className="px-3 py-2 mb-1">
             <p className="text-xs font-bold text-(--text-secondary) truncate">

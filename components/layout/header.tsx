@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Search, User, LogOut, LayoutDashboard, Menu, X } from "lucide-react";
+import { Search, User, LogOut, LayoutDashboard, Menu, X, Shield } from "lucide-react";
 import { useSession, signOut } from "next-auth/react";
 import Link from "next/link";
 import { motion, AnimatePresence, Transition } from "framer-motion";
@@ -101,6 +101,8 @@ const Header = () => {
   const { data: session } = useSession();
   const router = useRouter();
   const user = session?.user;
+  const userRole = (user as { role?: string })?.role;
+  const isAdmin = userRole === "SUPER_ADMIN" || userRole === "CONTENT_ADMIN" || userRole === "FINANCIAL_ADMIN";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -213,6 +215,16 @@ const Header = () => {
                       {user.name || user.email}
                     </span>
                   </Button>
+                  {isAdmin && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      icon={<Shield className="w-4 h-4" />}
+                      onClick={() => router.push("/admin")}
+                      aria-label="پنل مدیریت"
+                      className="text-(--accent)! hover:text-(--accent)!"
+                    />
+                  )}
                   <Button
                     variant="ghost"
                     size="sm"
@@ -313,6 +325,24 @@ const Header = () => {
                   className="mt-4 px-6 py-3 rounded-2xl glass text-sm font-black inline-block"
                 >
                   پنل کاربری
+                </Link>
+              </motion.div>
+            )}
+            {isAdmin && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  delay: (navItems.length + 1) * 0.03,
+                  ...springTransition,
+                }}
+              >
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="px-6 py-3 rounded-2xl text-sm font-black inline-block text-(--accent)"
+                >
+                  پنل مدیریت
                 </Link>
               </motion.div>
             )}

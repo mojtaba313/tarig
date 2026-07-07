@@ -11,8 +11,8 @@ const ThemeContext = createContext<{ theme: Theme; toggle: () => void }>({
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as Theme) || "dark";
+    if (typeof document !== "undefined") {
+      return document.documentElement.classList.contains("light") ? "light" : "dark";
     }
     return "dark";
   });
@@ -20,6 +20,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
     document.documentElement.classList.toggle("light", theme === "light");
+    document.documentElement.style.colorScheme = theme;
   }, [theme]);
 
   const toggle = useCallback(() => {
