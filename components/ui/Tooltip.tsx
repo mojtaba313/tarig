@@ -69,15 +69,11 @@ export function Tooltip({
             transition={{ duration: 0.15 }}
             role="tooltip"
           >
-            <div
-              className="glass px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap"
-              style={{ color: "var(--text-primary)" }}
-            >
+            <div className="glass px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap text-(--text-primary)">
               {content}
             </div>
             <div
-              className={`absolute w-0 h-0 border-4 ${arrowPos[position]}`}
-              style={{ borderColor: "var(--glass-border)" }}
+              className={`absolute w-0 h-0 border-4 border-[var(--glass-border)] ${arrowPos[position]}`}
             />
           </motion.div>
         )}

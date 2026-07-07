@@ -1,5 +1,3 @@
-"use client";
-
 export const Glass = ({
   children,
   className = "",

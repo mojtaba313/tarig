@@ -423,9 +423,9 @@ function ProgressAndBadgeSection() {
   return (
     <>
       <BadgeSection />
-      <hr style={{ borderColor: "var(--glass-border)" }} />
+      <hr className="border-[var(--glass-border)]" />
       <ProgressSection />
-      <hr style={{ borderColor: "var(--glass-border)" }} />
+      <hr className="border-[var(--glass-border)]" />
       <SkeletonSection />
     </>
   );
@@ -450,25 +450,25 @@ function PageInner() {
 
           <Glass className="rounded-3xl p-6 lg:p-8 space-y-10">
             <ButtonsSection />
-            <hr style={{ borderColor: "var(--glass-border)" }} />
+            <hr className="border-[var(--glass-border)]" />
             <FormSection />
           </Glass>
 
           <Glass className="rounded-3xl p-6 lg:p-8 space-y-10">
             <CardsSection />
-            <hr style={{ borderColor: "var(--glass-border)" }} />
+            <hr className="border-[var(--glass-border)]" />
             <TabsSection />
           </Glass>
 
           <Glass className="rounded-3xl p-6 lg:p-8 space-y-10">
             <DropdownSection notify={(msg) => toast({ type: "info", message: msg })} />
-            <hr style={{ borderColor: "var(--glass-border)" }} />
+            <hr className="border-[var(--glass-border)]" />
             <ModalSection />
           </Glass>
 
           <Glass className="rounded-3xl p-6 lg:p-8 space-y-10">
             <TooltipSection />
-            <hr style={{ borderColor: "var(--glass-border)" }} />
+            <hr className="border-[var(--glass-border)]" />
             <ToastSection />
           </Glass>
 

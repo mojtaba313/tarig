@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 
 interface BadgeProps {
@@ -9,12 +7,12 @@ interface BadgeProps {
   className?: string;
 }
 
-const variantStyles: Record<string, React.CSSProperties> = {
-  default: { background: "var(--glass-bg)", color: "var(--text-primary)", borderColor: "var(--glass-border)" },
-  success: { background: "rgba(34,197,94,0.12)", color: "rgb(34,197,94)", borderColor: "rgba(34,197,94,0.2)" },
-  warning: { background: "rgba(234,179,8,0.12)", color: "rgb(234,179,8)", borderColor: "rgba(234,179,8,0.2)" },
-  danger: { background: "rgba(239,68,68,0.12)", color: "rgb(239,68,68)", borderColor: "rgba(239,68,68,0.2)" },
-  info: { background: "rgba(45,212,191,0.12)", color: "var(--accent)", borderColor: "rgba(45,212,191,0.2)" },
+const variantClasses: Record<string, string> = {
+  default: "bg-(--glass-bg) text-(--text-primary) border-[var(--glass-border)]",
+  success: "bg-emerald-500/10 text-emerald-500 border-emerald-500/20",
+  warning: "bg-yellow-500/10 text-yellow-500 border-yellow-500/20",
+  danger: "bg-red-500/10 text-red-500 border-red-500/20",
+  info: "bg-(--accent)/10 text-(--accent) border-(--accent)/20",
 };
 
 const sizeClasses: Record<string, string> = {
@@ -24,15 +22,9 @@ const sizeClasses: Record<string, string> = {
 
 export function Badge({ children, variant = "default", size = "md", className = "" }: BadgeProps) {
   return (
-    <span
-      className={`inline-flex items-center gap-1 rounded-full font-black border transition-all ${sizeClasses[size]} ${className}`}
-      style={variantStyles[variant]}
-    >
+    <span className={`inline-flex items-center gap-1 rounded-full font-black border ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}>
       {variant !== "default" && (
-        <span
-          className="w-1.5 h-1.5 rounded-full"
-          style={{ backgroundColor: variantStyles[variant].color }}
-        />
+        <span className="w-1.5 h-1.5 rounded-full bg-current" />
       )}
       {children}
     </span>

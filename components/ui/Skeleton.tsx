@@ -1,4 +1,9 @@
-"use client";
+const variantClasses: Record<string, string> = {
+  text: "h-4 w-full rounded-md",
+  circular: "rounded-full aspect-1",
+  rectangular: "rounded-none",
+  rounded: "h-4 rounded-2xl",
+};
 
 interface SkeletonProps {
   className?: string;
@@ -13,21 +18,14 @@ export function Skeleton({
   width,
   height,
 }: SkeletonProps) {
-  const variantClasses: Record<string, string> = {
-    text: "h-4 w-full rounded-md",
-    circular: "rounded-full",
-    rectangular: "rounded-none",
-    rounded: "rounded-2xl",
-  };
-
   return (
     <div
       className={`bg-(--glass-bg) border border-(--glass-border) animate-pulse ${variantClasses[variant]} ${className}`}
-      style={{
-        width: width ?? (variant === "circular" ? 40 : undefined),
-        height: height ?? (variant === "circular" ? 40 : undefined),
-        aspectRatio: variant === "circular" ? "1" : undefined,
-      }}
+      style={
+        width || height
+          ? { width, height }
+          : undefined
+      }
     />
   );
 }

@@ -35,27 +35,15 @@ const UpcomingEvents = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3
-          className="font-black text-sm lg:text-base flex items-center gap-2"
-          style={{ color: "var(--text-primary)" }}
-        >
-          <span
-            className="w-1 h-4 rounded-full"
-            style={{ backgroundColor: "var(--accent)" }}
-          />
+        <h3 className="font-black text-sm lg:text-base flex items-center gap-2 text-(--text-primary)">
+          <span className="w-1 h-4 rounded-full bg-(--accent)" />
           برنامه‌های پیش رو
         </h3>
         <div className="flex gap-2" dir="ltr">
-          <button
-            className="w-8 h-8 rounded-full flex items-center justify-center glass transition-all"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <button className="w-8 h-8 rounded-full flex items-center justify-center glass transition-all text-(--text-secondary)">
             <ChevronRight className="w-4 h-4" />
           </button>
-          <button
-            className="w-8 h-8 rounded-full flex items-center justify-center glass transition-all"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <button className="w-8 h-8 rounded-full flex items-center justify-center glass transition-all text-(--text-secondary)">
             <ChevronLeft className="w-4 h-4" />
           </button>
         </div>
@@ -90,26 +78,14 @@ const UpcomingEvents = () => {
               <Heart className="w-4 h-4 text-white/30 hover:text-red-500 transition-colors cursor-pointer" />
             </div>
             <div className="relative space-y-1">
-              <h5
-                className="font-black text-xs"
-                style={{ color: "var(--text-primary)" }}
-              >
+              <h5 className="font-black text-xs text-(--text-primary)">
                 {item.title}
               </h5>
-              <p
-                className="text-[10px]"
-                style={{ color: "var(--text-secondary)" }}
-              >
+              <p className="text-[10px] text-(--text-secondary)">
                 {item.sub}
               </p>
-              <p
-                className="text-[9px] flex items-center gap-1"
-                style={{ color: "var(--text-secondary)" }}
-              >
-                <Clock
-                  className="w-3 h-3"
-                  style={{ color: "var(--accent)" }}
-                />
+              <p className="text-[9px] flex items-center gap-1 text-(--text-secondary)">
+                <Clock className="w-3 h-3 text-(--accent)" />
                 {item.time}
               </p>
             </div>

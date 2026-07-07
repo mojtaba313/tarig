@@ -1,5 +1,3 @@
-"use client";
-
 interface DirectLightProps {
   place: "right" | "left";
   className?: string;

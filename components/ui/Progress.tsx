@@ -1,5 +1,3 @@
-"use client";
-
 interface ProgressProps {
   value: number;
   max?: number;
@@ -12,9 +10,9 @@ interface ProgressProps {
 
 const variantColors: Record<string, string> = {
   accent: "var(--accent)",
-  success: "rgb(34,197,94)",
-  warning: "rgb(234,179,8)",
-  danger: "rgb(239,68,68)",
+  success: "#22c55e",
+  warning: "#eab308",
+  danger: "#ef4444",
 };
 
 const sizeClasses: Record<string, string> = {
@@ -38,20 +36,19 @@ export function Progress({
       {(label || showValue) && (
         <div className="flex items-center justify-between mb-1.5">
           {label && (
-            <span className="text-xs font-bold" style={{ color: "var(--text-primary)" }}>
+            <span className="text-xs font-bold text-(--text-primary)">
               {label}
             </span>
           )}
           {showValue && (
-            <span className="text-[11px] font-bold" style={{ color: "var(--text-secondary)" }}>
+            <span className="text-[11px] font-bold text-(--text-secondary)">
               {Math.round(pct)}%
             </span>
           )}
         </div>
       )}
       <div
-        className={`w-full rounded-full overflow-hidden ${sizeClasses[size]}`}
-        style={{ background: "rgba(100,116,139,0.15)" }}
+        className={`w-full rounded-full overflow-hidden bg-slate-500/15 ${sizeClasses[size]}`}
       >
         <div
           className="h-full rounded-full transition-all duration-700 ease-out relative overflow-hidden"
@@ -62,10 +59,9 @@ export function Progress({
           }}
         >
           <div
-            className="absolute inset-0 w-full h-full"
+            className="absolute inset-0 w-full h-full animate-[progress-shimmer_2s_ease-in-out_infinite]"
             style={{
               background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)",
-              animation: "progress-shimmer 2s ease-in-out infinite",
             }}
           />
         </div>

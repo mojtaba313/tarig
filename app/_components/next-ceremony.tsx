@@ -20,37 +20,19 @@ const NextCeremony = () => {
         مراسم بعدی
       </div>
 
-      <h3
-        className="text-xl lg:text-2xl font-black pt-3"
-        style={{ color: "var(--accent)" }}
-      >
+      <h3 className="text-xl lg:text-2xl font-black pt-3 text-(--accent)">
         دعای ندبه
       </h3>
 
-      <div
-        className="text-xs font-black space-y-1"
-        style={{ color: "var(--text-primary)" }}
-      >
+      <div className="text-xs font-black space-y-1 text-(--text-primary)">
         <p>جمعه، ۲۴ خرداد ۱۴۰۳</p>
-        <p
-          className="font-bold text-[11px]"
-          style={{ color: "var(--text-secondary)" }}
-        >
+        <p className="font-bold text-[11px] text-(--text-secondary)">
           ساعت ۷:۰۰ صبح
         </p>
       </div>
 
-      <div
-        className="flex items-center justify-center gap-1 text-[10px] font-medium pb-4 max-w-45 mx-auto"
-        style={{
-          color: "var(--text-secondary)",
-          borderBottom: "1px solid var(--glass-border)",
-        }}
-      >
-        <MapPin
-          className="w-3.5 h-3.5 shrink-0"
-          style={{ color: "var(--accent)" }}
-        />
+      <div className="flex items-center justify-center gap-1 text-[10px] font-medium pb-4 max-w-45 mx-auto text-(--text-secondary) border-b border-[var(--glass-border)]">
+        <MapPin className="w-3.5 h-3.5 shrink-0 text-(--accent)" />
         <span className="truncate">
           حسینیه عاشقان ائمه اطهار (ع)
         </span>
@@ -85,20 +67,14 @@ const NextCeremony = () => {
             >
               {t.num}
             </span>
-            <span
-              className="text-[9px] font-bold block mt-0.5"
-              style={{ color: "var(--text-secondary)" }}
-            >
+            <span className="text-[9px] font-bold block mt-0.5 text-(--text-secondary)">
               {t.label}
             </span>
           </div>
         ))}
       </div>
 
-      <button
-        className="w-full text-xs font-black py-3 rounded-2xl transition-all hover:opacity-80 flex items-center justify-center gap-1 group glass"
-        style={{ color: "var(--accent)" }}
-      >
+      <button className="w-full text-xs font-black py-3 rounded-2xl transition-all hover:opacity-80 flex items-center justify-center gap-1 group glass text-(--accent)">
         <span>مشاهده جزئیات مراسم</span>
         <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
       </button>

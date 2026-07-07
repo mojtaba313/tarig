@@ -63,8 +63,7 @@ export function Modal({
       {open && (
         <motion.div
           ref={overlayRef}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ backgroundColor: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)" }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -82,19 +81,17 @@ export function Modal({
           >
             {(title || showClose) && (
               <div
-                className="flex items-center justify-between px-6 py-4 border-b shrink-0"
-                style={{ borderColor: "var(--glass-border)" }}
+                className="flex items-center justify-between px-6 py-4 border-b border-[var(--glass-border)] shrink-0"
               >
                 {title && (
-                  <h2 className="text-base font-black" style={{ color: "var(--text-primary)" }}>
+                  <h2 className="text-base font-black text-(--text-primary)">
                     {title}
                   </h2>
                 )}
                 {showClose && (
                   <button
                     onClick={onClose}
-                    className="p-1.5 rounded-xl hover:bg-white/5 transition-colors"
-                    style={{ color: "var(--text-secondary)" }}
+                    className="p-1.5 rounded-xl hover:bg-white/5 transition-colors text-(--text-secondary)"
                     aria-label="بستن"
                   >
                     <X className="w-4 h-4" />

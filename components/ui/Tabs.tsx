@@ -41,10 +41,7 @@ export function Tabs({
   return (
     <div className={className}>
       <div
-        className={`flex gap-1 ${
-          variant === "underline" ? "border-b" : ""
-        }`}
-        style={variant === "underline" ? { borderColor: "var(--glass-border)" } : undefined}
+        className={`flex gap-1 ${variant === "underline" ? "border-b border-[var(--glass-border)]" : ""}`}
         role="tablist"
       >
         {tabs.map((tab) => {
@@ -74,8 +71,7 @@ export function Tabs({
               {isActive && variant === "underline" && (
                 <motion.div
                   layoutId="tab-underline"
-                  className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full"
-                  style={{ backgroundColor: "var(--accent)" }}
+                  className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-(--accent)"
                 />
               )}
             </button>

@@ -71,8 +71,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
 
       <div
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-3 pointer-events-none"
-        style={{ maxWidth: "420px", width: "calc(100% - 2rem)" }}
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-3 pointer-events-none max-w-[420px] w-[calc(100%-2rem)]"
       >
         <AnimatePresence>
           {toasts.map((t) => (
@@ -83,25 +82,24 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.95 }}
               className="glass rounded-2xl px-4 py-3.5 flex items-start gap-3 pointer-events-auto shadow-xl"
-              style={{ borderColor: `${iconColors[t.type]}40` }}
+              style={{ borderColor: iconColors[t.type] + "40" }}
             >
               <span className="shrink-0 mt-0.5" style={{ color: iconColors[t.type] }}>
                 {icons[t.type]}
               </span>
               <div className="flex-1 min-w-0">
                 {t.title && (
-                  <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>
+                  <p className="text-sm font-bold text-(--text-primary)">
                     {t.title}
                   </p>
                 )}
-                <p className="text-xs font-medium" style={{ color: "var(--text-secondary)" }}>
+                <p className="text-xs font-medium text-(--text-secondary)">
                   {t.message}
                 </p>
               </div>
               <button
                 onClick={() => dismiss(t.id)}
-                className="p-0.5 rounded-lg hover:bg-white/5 transition-colors shrink-0"
-                style={{ color: "var(--text-secondary)" }}
+                className="p-0.5 rounded-lg hover:bg-white/5 transition-colors shrink-0 text-(--text-secondary)"
               >
                 <X className="w-3.5 h-3.5" />
               </button>

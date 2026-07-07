@@ -54,8 +54,7 @@ export function Dropdown({ trigger, items, onSelect, align = "start", className 
               item.divider ? (
                 <div
                   key={`div-${i}`}
-                  className="my-1 mx-3 h-px"
-                  style={{ backgroundColor: "var(--glass-border)" }}
+                  className="my-1 mx-3 h-px bg-[var(--glass-border)]"
                 />
               ) : (
                 <button

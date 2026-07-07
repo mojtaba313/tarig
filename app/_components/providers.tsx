@@ -1,4 +1,7 @@
+"use client";
+
 import { ReactNode } from "react";
+import { SessionProvider } from "next-auth/react";
 import { ThemeProvider } from "../../components/glass";
 
 interface Props {
@@ -7,9 +10,9 @@ interface Props {
 
 const Providers = ({ children }: Props) => {
   return (
-    <>
+    <SessionProvider>
       <ThemeProvider>{children}</ThemeProvider>
-    </>
+    </SessionProvider>
   );
 };
 

@@ -1,5 +1,3 @@
-"use client";
-
 interface BorderLightProps {
   place: "top" | "bottom" | "right" | "left";
   borderClassName?: string;

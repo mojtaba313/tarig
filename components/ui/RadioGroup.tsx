@@ -6,44 +6,32 @@ interface RadioProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type">
   label: string;
 }
 
-function Radio({ label, disabled, className = "", id, ...props }: RadioProps) {
+function Radio({ label, disabled, className, id, ...props }: RadioProps) {
   const uid = useId();
   const inputId = id || uid;
 
   return (
     <label
       htmlFor={inputId}
-      className={`inline-flex items-center gap-2.5 cursor-pointer group ${
-        disabled ? "opacity-50 cursor-not-allowed" : ""
-      } ${className}`}
+      className={`inline-flex items-center gap-2.5 cursor-pointer group ${disabled ? "opacity-50 cursor-not-allowed" : ""} ${className || ""}`}
     >
       <div className="relative flex items-center justify-center">
-        <input
-          id={inputId}
-          type="radio"
-          disabled={disabled}
-          className="peer sr-only"
-          {...props}
-        />
+        <input id={inputId} type="radio" disabled={disabled} className="peer sr-only" {...props} />
         <div
-          className="w-5 h-5 rounded-full border-2 transition-all duration-250
-            peer-checked:border-(--accent)
-            peer-focus-visible:ring-2 peer-focus-visible:ring-(--accent) peer-focus-visible:ring-offset-2
-            group-hover:border-(--accent)/70
-            group-active:scale-90 flex items-center justify-center"
-          style={{
-            borderColor: props.checked ? undefined : "var(--glass-border)",
-          }}
+          className={[
+            "w-5 h-5 rounded-full border-2 transition-all duration-250",
+            "flex items-center justify-center",
+            "border-[var(--glass-border)]",
+            "peer-checked:border-(--accent)",
+            "peer-focus-visible:ring-2 peer-focus-visible:ring-(--accent) peer-focus-visible:ring-offset-2",
+            "group-hover:border-(--accent)/70",
+            "group-active:scale-90",
+          ].join(" ")}
         >
-          <div
-            className="w-2.5 h-2.5 rounded-full bg-(--accent)
-              scale-0 peer-checked:scale-100 transition-transform duration-250"
-          />
+          <div className="w-2.5 h-2.5 rounded-full bg-(--accent) scale-0 peer-checked:scale-100 transition-transform duration-250" />
         </div>
       </div>
-      <span className="text-sm font-medium select-none" style={{ color: "var(--text-primary)" }}>
-        {label}
-      </span>
+      <span className="text-sm font-medium select-none text-(--text-primary)">{label}</span>
     </label>
   );
 }
@@ -58,27 +46,11 @@ interface RadioGroupProps {
   error?: string;
 }
 
-export function RadioGroup({
-  name,
-  value,
-  onChange,
-  options,
-  direction = "vertical",
-  label,
-  error,
-}: RadioGroupProps) {
+export function RadioGroup({ name, value, onChange, options, direction = "vertical", label, error }: RadioGroupProps) {
   return (
     <div>
-      {label && (
-        <p className="text-xs font-bold mb-2" style={{ color: "var(--text-primary)" }}>
-          {label}
-        </p>
-      )}
-      <div
-        className={`flex gap-4 ${direction === "vertical" ? "flex-col" : "flex-row flex-wrap"}`}
-        role="radiogroup"
-        aria-label={label}
-      >
+      {label && <p className="text-xs font-bold mb-2 text-(--text-primary)">{label}</p>}
+      <div className={`flex gap-4 ${direction === "vertical" ? "flex-col" : "flex-row flex-wrap"}`} role="radiogroup" aria-label={label}>
         {options.map((opt) => (
           <Radio
             key={opt.value}
@@ -91,11 +63,7 @@ export function RadioGroup({
           />
         ))}
       </div>
-      {error && (
-        <p className="text-[11px] font-medium mt-1" style={{ color: "rgb(239,68,68)" }}>
-          {error}
-        </p>
-      )}
+      {error && <p className="text-[11px] font-medium mt-1 text-red-500">{error}</p>}
     </div>
   );
 }

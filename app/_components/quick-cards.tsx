@@ -18,25 +18,13 @@ const QuickCards = () => {
           key={idx}
           className="rounded-xl lg:rounded-2xl h-32 lg:h-36 text-center flex flex-col items-center justify-center px-3 py-4 group cursor-pointer transition-all duration-200 hover:scale-[1.02] relative overflow-hidden"
         >
-          <div
-            className="p-2.5 lg:p-3 rounded-xl mb-2 group-hover:scale-110 transition-transform"
-            style={{
-              background: "rgba(45,212,191,0.08)",
-              color: "var(--accent)",
-            }}
-          >
+          <div className="p-2.5 lg:p-3 rounded-xl mb-2 group-hover:scale-110 transition-transform bg-teal-400/8 text-(--accent)">
             <card.icon className="w-4 h-4 lg:w-5 lg:h-5 stroke-[2.2]" />
           </div>
-          <h4
-            className="font-black text-[10px] lg:text-xs mb-0.5"
-            style={{ color: "var(--text-primary)" }}
-          >
+          <h4 className="font-black text-[10px] lg:text-xs mb-0.5 text-(--text-primary)">
             {card.title}
           </h4>
-          <p
-            className="text-[8px] lg:text-[9px] font-medium leading-normal px-1"
-            style={{ color: "var(--text-secondary)" }}
-          >
+          <p className="text-[8px] lg:text-[9px] font-medium leading-normal px-1 text-(--text-secondary)">
             {card.desc}
           </p>
         </Glass>
